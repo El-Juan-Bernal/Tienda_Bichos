@@ -6,6 +6,7 @@ import { formatoFechaHora } from '../../utils/fechaHora';
 import { formatoPrecio } from '../../utils/formato';
 import { formatoDuracion } from '../../utils/formatoReportes';
 import GraficoEstados from './GraficoEstados';
+import GraficoLeadTime from './GraficoLeadTime';
 import GraficoTopProductos from './GraficoTopProductos';
 import GraficoVentasHora from './GraficoVentasHora';
 import TarjetaKpi from './TarjetaKpi';
@@ -89,6 +90,14 @@ export default function TabReportes({ mostrarToast }: Readonly<{ mostrarToast: M
                 Monto de los pedidos aceptados y no cancelados, por hora de Chile.
               </p>
               <GraficoVentasHora datos={kpis.ventasPorHora ?? []} />
+            </section>
+
+            <section className="rep-panel ancho">
+              <h3>Lead time por día</h3>
+              <p className="rep-panel-nota">
+                Tiempo promedio entre que se crea un pedido y se entrega, según el día de entrega.
+              </p>
+              <GraficoLeadTime datos={kpis.leadTimePorDia ?? []} />
             </section>
 
             <section className="rep-panel">

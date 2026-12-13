@@ -6,6 +6,7 @@ import static hj.ms_reportes.topology.ReportesTopology.STORE_TOP_PRODUCTOS;
 import static hj.ms_reportes.topology.ReportesTopology.STORE_VENTAS;
 
 import hj.ms_reportes.dto.KpisResponse;
+import hj.ms_reportes.dto.LeadTimeDia;
 import hj.ms_reportes.dto.TopProducto;
 import hj.ms_reportes.dto.VentaHora;
 import hj.ms_reportes.model.Acumulado;
@@ -74,6 +75,7 @@ public class ReportesService {
 
         long entregados = 0;
         double segundos = 0;
+        List<LeadTimeDia> leadTimes = new ArrayList<>();
         ReadOnlyKeyValueStore<String, String> storeLead = store(STORE_LEAD_TIME);
         try (KeyValueIterator<String, String> it = storeLead.all()) {
             while (it.hasNext()) {
@@ -84,8 +86,10 @@ public class ReportesService {
                 }
                 entregados += a.cantidad();
                 segundos += a.segundos();
+                leadTimes.add(new LeadTimeDia(kv.key, a.cantidad(), a.segundos() / a.cantidad()));
             }
         }
+        leadTimes.sort(Comparator.comparing(LeadTimeDia::dia));
 
         Map<String, Long> estados = new TreeMap<>();
         long activos = 0;
@@ -108,7 +112,7 @@ public class ReportesService {
                 pedidos == 0 ? 0 : ventas / pedidos,
                 entregados,
                 entregados == 0 ? null : segundos / entregados,
-                activos, estados, horas);
+                activos, estados, horas, leadTimes);
     }
 
     public List<TopProducto> topProductos(String rango, int limite) {
@@ -170,4 +174,3 @@ public class ReportesService {
         return json.readValue(valor, Acumulado.class);
     }
 }
-

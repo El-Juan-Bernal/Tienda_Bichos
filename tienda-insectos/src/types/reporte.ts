@@ -6,6 +6,12 @@ export interface VentaHora {
   monto: number;
 }
 
+export interface LeadTimeDia {
+  dia: string; // "2026-11-18" (día de entrega)
+  pedidos: number; // pedidos entregados ese día
+  segundosPromedio: number;
+}
+
 export interface Kpis {
   rango: string;
   desde: string;
@@ -17,6 +23,7 @@ export interface Kpis {
   pedidosActivos: number;
   pedidosPorEstado: Record<string, number>;
   ventasPorHora: VentaHora[];
+  leadTimePorDia: LeadTimeDia[];
 }
 
 export interface TopProducto {
@@ -25,4 +32,3 @@ export interface TopProducto {
   unidades: number;
   ingresos: number;
 }
-
