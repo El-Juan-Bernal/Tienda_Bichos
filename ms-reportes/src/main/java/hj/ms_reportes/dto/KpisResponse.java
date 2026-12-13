@@ -14,6 +14,6 @@ public record KpisResponse(
         Double leadTimePromedioSegundos,
         long pedidosActivos,
         Map<String, Long> pedidosPorEstado,
-        List<VentaHora> ventasPorHora
+        List<VentaHora> ventasPorHora,
+        List<LeadTimeDia> leadTimePorDia
 ) {}
-

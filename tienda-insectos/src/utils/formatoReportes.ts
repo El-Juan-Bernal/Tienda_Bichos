@@ -21,6 +21,12 @@ export function etiquetaHora(hora: string): string {
   return mes && dia && h !== undefined ? `${dia}/${mes} ${h}h` : hora;
 }
 
+/** "2026-11-18" -> "18/11" */
+export function etiquetaDia(dia: string): string {
+  const [, mes, d] = dia.split('-');
+  return mes && d ? `${d}/${mes}` : dia;
+}
+
 export function segundosEntre(inicio: string, fin: string): number {
   return (aFecha(fin).getTime() - aFecha(inicio).getTime()) / 1000;
 }
@@ -33,4 +39,3 @@ export function formatoFechaHoraSeg(iso: string | null | undefined): string {
     ? ''
     : fecha.toLocaleString('es-CL', { dateStyle: 'medium', timeStyle: 'medium' });
 }
-
